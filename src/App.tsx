@@ -71,7 +71,7 @@ export function App() {
   const isCompanyView = view === "company";
 
   return (
-    <div className="admin-shell">
+    <div className={view === "risk" ? "admin-shell risk-shell" : "admin-shell"}>
       <aside className="admin-sidebar">
         <div className="admin-brand"><h1>Keystone PE</h1><span>Institutional Admin</span></div>
         <nav className="admin-nav" aria-label="Primary">
@@ -85,14 +85,14 @@ export function App() {
 
       <main className={isCompanyView ? "admin-main company-mode" : "admin-main"}>
         <header className={view === "risk" ? "admin-topbar risk-topbar" : "admin-topbar"}>
-          {view === "risk" ? <label className="risk-topbar-search"><I.search size={26} /><input placeholder="Search portfolio risks..." value={query} onChange={(event) => setQuery(event.target.value)} /></label> : <div className="topbar-left"><h2>Keystone Dashboard</h2><label className="topbar-search"><I.search size={16} /><input placeholder="Search portfolio..." value={query} onChange={(event) => setQuery(event.target.value)} /></label></div>}
-          {view === "risk" ? <div className="topbar-actions risk-topbar-actions"><IconButton label="Notifications"><I.bell size={22} /></IconButton><IconButton label="History"><I.history size={22} /></IconButton><IconButton label="Download"><I.download size={22} /></IconButton><span className="topbar-separator" /><button className="workspace-button risk-workspace-button" type="button">Create New Workspace</button><img className="avatar" alt="Portfolio administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7u4KNwRxERnnBptx-nCifawh6jwZfmqWVRNMsE2dk4wPudG6GmTmFT8c5lXerGe-04KjK48RyO-Fu9OEmztrJBXvTOxX2KKW6kEKFr7N1JsaeDrFdTp8UTksc4T_et8lXFdStkJ1qZpzRwWG3B1ZwVlhRBBkZ710d4F6kR-rilrgmc2iWTkv7HGez9_AijoWV1AlZvwSKPfG18Ho3AW28D0E2dm3pHmsMHRYbrG9zxAs9KDdi0IM2Jo6mPxm-_Iz6ZPiHano1HAGs" /></div> : <div className="topbar-actions"><button className="workspace-button" type="button">Create New Workspace</button><span className="topbar-separator" /><IconButton label="Notifications"><I.bell size={22} /></IconButton><IconButton label="History"><I.history size={22} /></IconButton><IconButton label="Download"><I.download size={22} /></IconButton><img className="avatar" alt="Portfolio administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCufBkgz8gxsVPXneQdh_JhOyzem-QZCk1F17QRmQDhBqZyk5nryYRqe125Rc3Vv4o2uX3ROl_QF4CuA-ucrKtIq1xgEq5XhaUN6ntFRSDZCkAJAVFhijxQxqFNQBx6GFXr3YirNoyo5whf9Q53lxST00AiyF2YUmsoiSPckn7BF74e18M4C5j1XYiyvQqQ2Arzv6mpelZVt9DgXPuWVUZiP38AEijfS1DxKPUkODN3jK5nsQk5r8F-WjWXJDlLSEkI6zTeSUZ2rxv6" /></div>}
+          {view === "risk" ? <label className="risk-topbar-search"><I.search size={26} /><input placeholder="Search portfolio risks..." value={query} onChange={(event) => setQuery(event.target.value)} /></label> : <div className="topbar-left">{!isCompanyView && <h2>Keystone Dashboard</h2>}<label className="topbar-search"><I.search size={16} /><input placeholder="Search portfolio..." value={query} onChange={(event) => setQuery(event.target.value)} /></label></div>}
+          {view === "risk" ? <div className="topbar-actions risk-topbar-actions"><IconButton label="Notifications"><I.bell size={22} /></IconButton><IconButton label="History"><I.history size={22} /></IconButton><IconButton label="Download"><I.download size={22} /></IconButton><span className="topbar-separator" /><button className="workspace-button risk-workspace-button" type="button">Create New Workspace</button><img className="avatar" alt="Portfolio administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7u4KNwRxERnnBptx-nCifawh6jwZfmqWVRNMsE2dk4wPudG6GmTmFT8c5lXerGe-04KjK48RyO-Fu9OEmztrJBXvTOxX2KKW6kEKFr7N1JsaeDrFdTp8UTksc4T_et8lXFdStkJ1qZpzRwWG3B1ZwVlhRBBkZ710d4F6kR-rilrgmc2iWTkv7HGez9_AijoWV1AlZvwSKPfG18Ho3AW28D0E2dm3pHmsMHRYbrG9zxAs9KDdi0IM2Jo6mPxm-_Iz6ZPiHano1HAGs" /></div> : <div className="topbar-actions">{!isCompanyView && <button className="workspace-button" type="button">Create New Workspace</button>}<IconButton label="Notifications"><I.bell size={22} /></IconButton><IconButton label="History"><I.history size={22} /></IconButton><IconButton label="Download"><I.download size={22} /></IconButton><span className="topbar-separator" /><img className="avatar" alt="Portfolio administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATCgb9-chVriV1yBIrzEgFpSF_YKU_UtyZpqBsVgBcdmZsWu58Rf-xAD-S92ynjZ_Xb9LZZ_lAhg_W5MYmzYzNbOIndCmm_w1yT31fii6PuR7L1uZwGqEKGnvAXnf5Y42MUJTLJRVbJLvRTHD5kHOW1B5Wq580M1J3draQiV5usLtQ0ggwOOjmJaoGlcnPte3AgkHVmHz8mo9I_PY-bIWBKbuiOToHPUOfzgx-9G9K2PoJ4WYvXeFiRZt6jwNyJrNbVJl7niPsk1mA" />{isCompanyView && <strong className="admin-name">Admin</strong>}</div>}
         </header>
         {view === "portfolio" && <PortfolioOverview holdings={filteredHoldings} />}
         {view === "company" && <CompanyDeepDive />}
         {view === "risk" && <RiskReconciliation />}
         {view === "reporting" && <ReportingBuilder />}
-        {view !== "risk" && <footer className="admin-footer"><div><span>System Status: <strong>Operational</strong></span><i /><span>Last Synced: 14:02 EST</span></div><div><a href="#">Legal</a><a href="#">Privacy Policy</a><a href="#">API Documentation</a></div></footer>}
+        {!isCompanyView && view !== "risk" && <footer className="admin-footer"><div><span>System Status: <strong>Operational</strong></span><i /><span>Last Synced: 14:02 EST</span></div><div><a href="#">Legal</a><a href="#">Privacy Policy</a><a href="#">API Documentation</a></div></footer>}
       </main>
     </div>
   );
@@ -171,4 +171,5 @@ function AlertLine({ title, body, tone }: { title: string; body: string; tone: "
 function StatusPill({ status }: { status: string }) { return <RiskChip tone={status === "Ready" ? "low" : status === "Draft" ? "medium" : "high"}>{status}</RiskChip>; }
 function IconButton({ label, children }: { label: string; children: ReactNode }) { return <button className="topbar-icon" type="button" aria-label={label}>{children}</button>; }
 function RiskChip({ tone, children }: { tone: RiskTone; children: ReactNode }) { return <span className={`risk-chip ${tone}`}>{children}</span>; }
+
 
