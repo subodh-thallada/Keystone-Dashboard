@@ -6,15 +6,15 @@ type IconProps = { size?: number };
 
 function makeIcon(label: string) {
   return function Icon({ size = 18 }: IconProps) {
-    const style: CSSProperties = { width: size, height: size, fontSize: Math.max(9, Math.round(size * 0.48)) };
+    const style: CSSProperties = { width: size, height: size, fontSize: size };
     return <span className="app-icon" style={style} aria-hidden="true">{label}</span>;
   };
 }
 
 const I = {
-  chart: makeIcon("CH"), bell: makeIcon("BL"), building: makeIcon("CO"), calendar: makeIcon("CA"), left: makeIcon("<"), right: makeIcon(">"), help: makeIcon("?"),
-  download: makeIcon("DL"), export: makeIcon("EX"), file: makeIcon("DC"), filter: makeIcon("FI"), history: makeIcon("HI"), dashboard: makeIcon("DB"), line: makeIcon("LN"),
-  more: makeIcon(".."), plus: makeIcon("+"), sync: makeIcon("SY"), search: makeIcon("SE"), settings: makeIcon("ST"), shield: makeIcon("RI"), sliders: makeIcon("SL"), ai: makeIcon("AI"),
+  chart: makeIcon("analytics"), bell: makeIcon("notifications"), building: makeIcon("business"), calendar: makeIcon("calendar_today"), left: makeIcon("chevron_left"), right: makeIcon("chevron_right"), help: makeIcon("help"),
+  download: makeIcon("download"), export: makeIcon("file_export"), file: makeIcon("description"), filter: makeIcon("filter_list"), history: makeIcon("history"), dashboard: makeIcon("dashboard"), line: makeIcon("show_chart"),
+  more: makeIcon("more_horiz"), plus: makeIcon("add_circle"), sync: makeIcon("sync"), search: makeIcon("search"), settings: makeIcon("settings"), shield: makeIcon("security"), sliders: makeIcon("tune"), ai: makeIcon("auto_awesome"),
 };
 
 const nav = [
@@ -91,7 +91,7 @@ export function App() {
 }
 
 function PortfolioOverview({ holdings: visibleHoldings }: { holdings: typeof holdings }) {
-  return <div className="portfolio-page"><div className="portfolio-heading-row"><div><h3>Portfolio Overview</h3><p>Real-time aggregate data across 24 active holdings.</p></div><DateFilter /></div><div className="portfolio-layout"><section className="portfolio-primary"><div className="kpi-grid">{kpis.map((kpi) => <OverviewKpi key={kpi.label} {...kpi} />)}</div><section className="chart-panel"><div className="panel-title-row"><h4>Aggregated Portfolio Performance</h4><div className="legend-row"><span><i className="actual" /> Actual</span><span><i className="forecast" /> Forecast</span></div></div><div className="line-chart"><svg viewBox="0 0 1000 240" role="img"><defs><linearGradient id="portfolioGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#003ec7" stopOpacity="0.18" /><stop offset="100%" stopColor="#ffffff" stopOpacity="0" /></linearGradient></defs>{[188, 148, 108, 68].map((y) => <line key={y} x1="0" x2="1000" y1={y} y2={y} />)}<path className="area" d="M0,188 Q110,170 220,181 T440,132 T640,121 T820,76 T1000,92 V240 H0 Z" /><path className="line" d="M0,188 Q110,170 220,181 T440,132 T640,121 T820,76 T1000,92" /></svg><div className="chart-labels">{["Nov 22", "Jan 23", "Mar 23", "May 23", "Jul 23", "Sep 23", "Oct 23"].map((label) => <span key={label}>{label}</span>)}</div></div></section><HoldingsTable holdings={visibleHoldings} /></section><aside className="portfolio-rail"><QuickActions /><SystemNotifications /><MarketPulse /></aside></div></div>;
+  return <div className="portfolio-page"><div className="portfolio-heading-row"><div><h3>Portfolio Overview</h3><p>Real-time aggregate data across 24 active holdings.</p></div><DateFilter /></div><div className="kpi-grid">{kpis.map((kpi) => <OverviewKpi key={kpi.label} {...kpi} />)}</div><div className="portfolio-layout"><section className="portfolio-primary"><section className="chart-panel"><div className="panel-title-row"><h4>Aggregated Portfolio Performance</h4><div className="legend-row"><span><i className="actual" /> Actual</span><span><i className="forecast" /> Forecast</span></div></div><div className="line-chart"><svg viewBox="0 0 1000 240" role="img"><defs><linearGradient id="portfolioGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#003ec7" stopOpacity="0.18" /><stop offset="100%" stopColor="#ffffff" stopOpacity="0" /></linearGradient></defs>{[188, 148, 108, 68].map((y) => <line key={y} x1="0" x2="1000" y1={y} y2={y} />)}<path className="area" d="M0,188 Q110,170 220,181 T440,132 T640,121 T820,76 T1000,92 V240 H0 Z" /><path className="line" d="M0,188 Q110,170 220,181 T440,132 T640,121 T820,76 T1000,92" /></svg><div className="chart-labels">{["Nov 22", "Jan 23", "Mar 23", "May 23", "Jul 23", "Sep 23", "Oct 23"].map((label) => <span key={label}>{label}</span>)}</div></div></section><HoldingsTable holdings={visibleHoldings} /></section><aside className="portfolio-rail"><QuickActions /><SystemNotifications /><MarketPulse /></aside></div></div>;
 }
 
 function CompanyDeepDive() {
